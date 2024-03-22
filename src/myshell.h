@@ -1,0 +1,4 @@
+#define MAX_LINE_SIZE 1024
+#define MAX_PATH_SIZE 1024
+
+#define MAX_ARGS 64
