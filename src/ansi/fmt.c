@@ -2,11 +2,6 @@
 #include <stdio.h>
 #include "fmt.h"
 
-#define VAR_FMT(formatted, fmt_str, args) \
-    va_start(args, fmt_str); \
-    vasprintf(&formatted, fmt_str, args); \
-    va_end(args);
-
 void format_info(char* buf, unsigned int buf_size, const char* fmt_str, ...) {
     va_list args;
     char* formatted;
@@ -50,4 +45,22 @@ void format_magenta(char* buf, unsigned int buf_size, const char* fmt_str, ...) 
     VAR_FMT(formatted, fmt_str, args);
 
     snprintf(buf, buf_size, "%s%s%s", ANSI_FG_MAGENTA, formatted, ANSI_RESET);
+}
+
+void format_bold(char* buf, unsigned int buf_size, const char* fmt_str, ...) {
+    va_list args;
+    char* formatted;
+
+    VAR_FMT(formatted, fmt_str, args);
+
+    snprintf(buf, buf_size, "%s%s%s", ANSI_BOLD, formatted, ANSI_RESET);
+}
+
+void format_underline(char* buf, unsigned int buf_size, const char* fmt_str, ...) {
+    va_list args;
+    char* formatted;
+
+    VAR_FMT(formatted, fmt_str, args);
+
+    snprintf(buf, buf_size, "%s%s%s", ANSI_UNDERLINE, formatted, ANSI_RESET);
 }

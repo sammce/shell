@@ -10,14 +10,11 @@
 #define CMD_PAUSE "pause"
 #define CMD_QUIT "quit"
 
-#define MAX_ENVIRON_SIZE 512
-
-#define DELIMITERS " \t\n"
+#define MAX_ENVIRON_SIZE 1024
 
 // 254 bytes + null character = 255
 #define MAX_DIR_LEN 254
 
-void parse_line(char* line, char* args[]);
 void execute_cmd(char* args[]);
 
 void cmd_cd(char* dir);
@@ -28,5 +25,8 @@ void cmd_echo(char** arg);
 void cmd_help();
 void cmd_pause();
 void cmd_quit();
+void cmd_external(char* args[]);
+
+void exec_dir_cmd(char* args[]);
 
 #endif

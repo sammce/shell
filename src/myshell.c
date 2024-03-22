@@ -15,6 +15,7 @@ explicit or implicit, is provided.
 #include "cmd/commands.h"
 #include "helpers/prompt.h"
 #include "helpers/env.h"
+#include "helpers/parse.h"
 #include "myshell.h"
 
 int main(int argc, char* argv[]) {
@@ -26,13 +27,20 @@ int main(int argc, char* argv[]) {
     char line[MAX_LINE_SIZE];
     char* args[MAX_ARGS];
 
+
     while (!feof(stdin)) {
         setup_prompt(cwd, prompt, MAX_PATH_SIZE + 64);
         print_prompt(prompt);
 
         if (fgets(line, MAX_LINE_SIZE, stdin)) {
             parse_line(line, args);
+
+            handle_output_redirection(args);
+            handle_input_redirection(args);
+
             execute_cmd(args);
+
+            revert_redirections();
         }
     }
 

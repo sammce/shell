@@ -10,17 +10,6 @@
 
 extern char** environ;
 
-/* Take a char buffer and parse into whitespace 
- * separated arguments 
- */
-void parse_line(char line[], char* args[]) {
-    char** arg;
-    arg = args;
-
-    *arg++ = strtok(line, DELIMITERS);
-    while ((*arg++ = strtok(NULL, DELIMITERS)));
-}
-
 /* Take an array of arguments and run the
  * corresponding command. 
  */
@@ -50,14 +39,8 @@ void execute_cmd(char* args[]) {
         else if (strcmp(args[0], CMD_PAUSE) == 0)
             cmd_pause();
 
-        else {
-            char** arg;
-            arg = args;
-            while (*arg) {
-                fprintf(stdout,"%s ",*arg++);
-                fputs ("\n", stdout);
-            }
-        }
+        else
+            cmd_external(args);
     }
 }
 
@@ -83,27 +66,51 @@ void cmd_cd(char* directory) {
 
 /* Clear the screen */
 void cmd_clr() {
-    system("clear");
+    pid_t pid = fork();
+
+    switch (pid) {
+    case -1:
+        printf_error("Error: While forking process\n");
+        break;
+    case 0:
+        execlp("clear", "clear", NULL);
+        printf_error("Error: Failed to clear the screen\n");
+        exit(1);
+    default:
+        wait(&pid);
+    }
 }
 
 /* List the contents of the given directory, or the 
  * current directory if no directory is given 
  */
 void cmd_dir(char* dir) {
-    if (dir == NULL) {
-        system("ls -al");
-        return;
-    }
+    char* args[] = { "ls", "-al", dir, NULL };
 
-    if (strlen(dir) > MAX_DIR_LEN) {
+    if (dir == NULL) {
+        args[2] = NULL;
+    } else if (strlen(dir) > MAX_DIR_LEN) {
         bad_length("Passed directory", strlen(dir), MAX_DIR_LEN);
         return;
     }
 
-    char formatted[MAX_DIR_LEN];
-    snprintf(formatted, MAX_DIR_LEN, "ls -al %s", dir);
+    exec_dir_cmd(args);
+}
 
-    system(formatted);
+void exec_dir_cmd(char* args[]) {
+    pid_t pid = fork();
+
+    switch (pid) {
+    case -1:
+        printf_error("Error: While forking process\n");
+        break;
+    case 0:
+        execvp("ls", args);
+        printf_error("Error: Failed to list the directory contents\n");
+        exit(1);
+    default:
+        wait(&pid);
+    }
 }
 
 /* Print the env variables line by line */
@@ -136,9 +143,19 @@ void cmd_echo(char** arg) {
 
 /* Print the manual file to the screen using the more filter */
 void cmd_help() {
-    char manual_cmd[MAX_ENVIRON_SIZE + 5];
-    snprintf(manual_cmd, MAX_ENVIRON_SIZE + 5, "more %s", getenv(ENV_MANUAL));
-    system(manual_cmd);
+    pid_t pid = fork();
+
+    switch (pid) {
+    case -1:
+        printf_error("Error: While forking process\n");
+        break;
+    case 0:
+        execlp("more", "more", getenv(ENV_MANUAL), NULL);
+        printf_error("Error: Failed to open the manual\n");
+        exit(1);
+    default:
+        wait(&pid);
+    }
 }
 
 void cmd_pause() {
@@ -149,4 +166,27 @@ void cmd_pause() {
 /* Quit the shell */
 void cmd_quit() {
     exit(0);
+}
+
+void cmd_external(char* args[]) {
+    pid_t pid = fork();
+    char* parent = getenv(ENV_SHELL);
+
+    switch (pid) {
+    case -1:
+        printf_error("Error: While forking process\n");
+        break;
+    case 0:
+        execvp(args[0], args);
+        setenv("parent", parent, 1);
+
+        char bold[MAX_PATH_SIZE];
+        format_bold(bold, MAX_PATH_SIZE, "%s", args[0]);
+        format_underline(bold, MAX_PATH_SIZE, "%s", bold);
+
+        printf_error("Error: Command not found - %s\n", bold);
+        exit(1);
+    default:
+        wait(&pid);
+    }
 }
