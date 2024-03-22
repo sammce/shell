@@ -20,7 +20,7 @@ build: $(SOURCES)
 	$(CC) $(CFLAGS) $^ -03 -o $(BUILDDIR)/$@
 
 run:
-	$(BUILDDIR)/myshell
+	make && $(BUILDDIR)/myshell
 
 # Clean rule
 clean:

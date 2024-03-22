@@ -14,11 +14,14 @@ explicit or implicit, is provided.
 
 #include "cmd/commands.h"
 #include "helpers/prompt.h"
+#include "helpers/env.h"
 #include "myshell.h"
 
 int main(int argc, char* argv[]) {
     char cwd[MAX_PATH_SIZE];
     char prompt[MAX_PATH_SIZE + 64];
+
+    setup_env(argv[0]);
 
     char line[MAX_LINE_SIZE];
     char* args[MAX_ARGS];

@@ -4,6 +4,7 @@
 #include <unistd.h>
 
 #include "../helpers/errors.h"
+#include "../helpers/env.h"
 #include "../ansi/fmt.h"
 #include "commands.h"
 
@@ -40,6 +41,15 @@ void execute_cmd(char* args[]) {
         else if (strcmp(args[0], CMD_CD) == 0)
             cmd_cd(args[1]);
 
+        else if (strcmp(args[0], CMD_ECHO) == 0)
+            cmd_echo(args + 1);
+
+        else if (strcmp(args[0], CMD_HELP) == 0)
+            cmd_help();
+
+        else if (strcmp(args[0], CMD_PAUSE) == 0)
+            cmd_pause();
+
         else {
             char** arg;
             arg = args;
@@ -51,14 +61,29 @@ void execute_cmd(char* args[]) {
     }
 }
 
+void cmd_cd(char* directory) {
+    if (directory == NULL) {
+        char cwd[MAX_DIR_LEN];
+        getcwd(cwd, MAX_DIR_LEN);
+
+        char formatted[MAX_DIR_LEN];
+        format_info(formatted, MAX_DIR_LEN, "%s", cwd);
+
+        printf("Current directory: %s\n", formatted);
+        return;
+    }
+
+    if (chdir(directory) != 0) {
+        bad_dir(directory);
+        return;
+    }
+
+    setenv("PWD", directory, 1);
+}
+
 /* Clear the screen */
 void cmd_clr() {
     system("clear");
-}
-
-/* Quit the shell */
-void cmd_quit() {
-    exit(0);
 }
 
 /* List the contents of the given directory, or the 
@@ -99,22 +124,29 @@ void cmd_environ() {
     }
 }
 
-void cmd_cd(char* directory) {
-    if (directory == NULL) {
-        char cwd[MAX_DIR_LEN];
-        getcwd(cwd, MAX_DIR_LEN);
-
-        char formatted[MAX_DIR_LEN];
-        format_info(formatted, MAX_DIR_LEN, "%s", cwd);
-
-        printf("Current directory: %s\n", formatted);
-        return;
+/* Increment the pointer to the arguments and print them while
+ * the pointer is not pointing to null */
+void cmd_echo(char** arg) {
+    while (*arg) {
+        printf("%s ",*arg++);
     }
 
-    if (chdir(directory) != 0) {
-        bad_dir(directory);
-        return;
-    }
+    printf("\n");
+}
 
-    setenv("PWD", directory, 1);
+/* Print the manual file to the screen using the more filter */
+void cmd_help() {
+    char manual_cmd[MAX_ENVIRON_SIZE + 5];
+    snprintf(manual_cmd, MAX_ENVIRON_SIZE + 5, "more %s", getenv(ENV_MANUAL));
+    system(manual_cmd);
+}
+
+void cmd_pause() {
+    printf("Press Enter to continue...");
+    while (getchar() != '\n');
+}
+
+/* Quit the shell */
+void cmd_quit() {
+    exit(0);
 }
