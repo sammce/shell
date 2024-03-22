@@ -19,28 +19,45 @@ explicit or implicit, is provided.
 #include "myshell.h"
 
 int main(int argc, char* argv[]) {
+    /* Setup buffers for the cwd and prompt strings */
     char cwd[MAX_PATH_SIZE];
     char prompt[MAX_PATH_SIZE + 64];
 
+    /* Setup env, e.g. shell=..., manual=...*/
     setup_env(argv[0]);
 
+    /* Setup buffers for reading the input */
     char line[MAX_LINE_SIZE];
     char* args[MAX_ARGS];
 
+    /* Check if the invocation is in batch mode */
+    int is_batch_mode = setup_batch(argv);
 
     while (!feof(stdin)) {
-        setup_prompt(cwd, prompt, MAX_PATH_SIZE + 64);
-        print_prompt(prompt);
+        /* Don't print the prompt in batch mode */
+        if (!is_batch_mode) {
+            setup_prompt(cwd, prompt, MAX_PATH_SIZE + 64);
+            print_prompt(prompt);
+        }
 
+        /* Read until a newline character */
         if (fgets(line, MAX_LINE_SIZE, stdin)) {
+            /* Parse the line into an array of arguments */
             parse_line(line, args);
 
+            /* Check the arguments and setup redirection if necessary */
             handle_output_redirection(args);
             handle_input_redirection(args);
 
             execute_cmd(args);
 
-            revert_redirections();
+            /* Reset redirections so the shell can be used as normal... */
+            restore_stdout();
+
+            /* ...unless still in batch mode */
+            if (!is_batch_mode) {
+                restore_stdin();
+            }
         }
     }
 

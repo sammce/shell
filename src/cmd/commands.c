@@ -4,6 +4,7 @@
 #include <unistd.h>
 
 #include "../helpers/errors.h"
+#include "../helpers/parse.h"
 #include "../helpers/env.h"
 #include "../ansi/fmt.h"
 #include "commands.h"
@@ -169,6 +170,8 @@ void cmd_quit() {
 }
 
 void cmd_external(char* args[]) {
+    int is_background = is_background_process(args);
+
     pid_t pid = fork();
     char* parent = getenv(ENV_SHELL);
 
@@ -187,6 +190,9 @@ void cmd_external(char* args[]) {
         printf_error("Error: Command not found - %s\n", bold);
         exit(1);
     default:
-        wait(&pid);
+        /* Only wait if it's not a background task */
+        if (!is_background) {
+            wait(&pid);
+        }
     }
 }
