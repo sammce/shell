@@ -1,3 +1,0 @@
-cd bin
-dir > out.txt
-echo hello

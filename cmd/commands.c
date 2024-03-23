@@ -93,6 +93,9 @@ void cmd_dir(char* dir) {
     } else if (strlen(dir) > MAX_DIR_LEN) {
         bad_length("Passed directory", strlen(dir), MAX_DIR_LEN);
         return;
+    } else if (access(dir, F_OK) != 0) {
+        bad_dir(dir);
+        return;
     }
 
     exec_dir_cmd(args);
