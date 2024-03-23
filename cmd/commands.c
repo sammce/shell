@@ -14,7 +14,7 @@ extern char** environ;
 /* Take an array of arguments and run the
  * corresponding command. 
  */
-void execute_cmd(char* args[]) {
+void execute_cmd(char* args[], int arg_count) {
     if (args[0]) {
         if (strcmp(args[0], CMD_QUIT) == 0)
             cmd_quit();
@@ -41,10 +41,13 @@ void execute_cmd(char* args[]) {
             cmd_pause();
 
         else
-            cmd_external(args);
+            cmd_external(args, arg_count);
     }
 }
 
+/* Change the current directory to the given directory, or
+ * print the current directory if no directory is given 
+ */
 void cmd_cd(char* directory) {
     if (directory == NULL) {
         char cwd[MAX_DIR_LEN];
@@ -101,6 +104,9 @@ void cmd_dir(char* dir) {
     exec_dir_cmd(args);
 }
 
+/* Show the contents of the current directory, 
+ * or the given directory (relative to the current directory)
+ */
 void exec_dir_cmd(char* args[]) {
     pid_t pid = fork();
 
@@ -135,8 +141,7 @@ void cmd_environ() {
     }
 }
 
-/* Increment the pointer to the arguments and print them while
- * the pointer is not pointing to null */
+/* Print all the arguments separated by a space */
 void cmd_echo(char** arg) {
     while (*arg) {
         printf("%s ",*arg++);
@@ -145,7 +150,7 @@ void cmd_echo(char** arg) {
     printf("\n");
 }
 
-/* Print the manual file to the screen using the more filter */
+/* Print the manual file using the more filter */
 void cmd_help() {
     pid_t pid = fork();
 
@@ -162,18 +167,22 @@ void cmd_help() {
     }
 }
 
+/* Pause execution of the shell until enter is pressed */
 void cmd_pause() {
     printf("Press Enter to continue...");
     while (getchar() != '\n');
 }
 
-/* Quit the shell */
+/* Quit the shell with a 0 exit code */
 void cmd_quit() {
     exit(0);
 }
 
-void cmd_external(char* args[]) {
-    int is_background = is_background_process(args);
+/* Run an external command (one which is not built into the shell)
+ * by running it as a child process (fork & exec).
+ */
+void cmd_external(char* args[], int arg_count) {
+    int is_background = is_background_process(args, arg_count);
 
     pid_t pid = fork();
     char* parent = getenv(ENV_SHELL);
@@ -183,9 +192,13 @@ void cmd_external(char* args[]) {
         printf_error("Error: While forking process\n");
         break;
     case 0:
-        execvp(args[0], args);
+        /* Now that we're in the child process, setenv only affects the child,
+         * not the parent. When exec is called, the new process inherits the env of its
+         * parent */
         setenv("parent", parent, 1);
+        execvp(args[0], args);
 
+        /* If execution continues, the command doesn't exist */
         char bold[MAX_PATH_SIZE];
         format_bold(bold, MAX_PATH_SIZE, "%s", args[0]);
         format_underline(bold, MAX_PATH_SIZE, "%s", bold);

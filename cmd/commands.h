@@ -15,7 +15,7 @@
 // 254 bytes + null character = 255
 #define MAX_DIR_LEN 254
 
-void execute_cmd(char* args[]);
+void execute_cmd(char* args[], int arg_count);
 
 void cmd_cd(char* dir);
 void cmd_clr();
@@ -25,7 +25,7 @@ void cmd_echo(char** arg);
 void cmd_help();
 void cmd_pause();
 void cmd_quit();
-void cmd_external(char* args[]);
+void cmd_external(char* args[], int arg_count);
 
 void exec_dir_cmd(char* args[]);
 

@@ -3,12 +3,18 @@
 #include "errors.h"
 #include "../ansi/fmt.h"
 
+/* Helper function to format the given string as red text,
+ * and then print it.
+ */
 void _printf_error(const char* msg) {
     char error[MAX_ERROR_MSG];
     format_error(error, MAX_ERROR_MSG, msg);
     printf("%s", error);
 }
 
+/* Format a string as red text using variadic arguments (like printf).
+ * This function acts as a variadic wrapper for the function above.
+ */
 void printf_error(const char* msg, ...) {
     va_list args;
     char error[MAX_ERROR_MSG];
@@ -20,7 +26,7 @@ void printf_error(const char* msg, ...) {
     _printf_error(error);
 }
 
-/* Show an error message for incorrect amount of args */
+/* Print error message for incorrect amount of args */
 void bad_arg_count(unsigned int got, unsigned int expected) {
     printf(ANSI_FG_RED);
     printf("Error: Insufficient arguments given\n");

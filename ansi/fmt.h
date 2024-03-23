@@ -15,12 +15,6 @@
 #define ANSI_FG_CYAN "\x1b[36m"
 #define ANSI_FG_WHITE "\x1b[37m"
 
-#define VAR_FMT(formatted, fmt_str, args) \
-    va_start(args, fmt_str); \
-    vasprintf(&formatted, fmt_str, args); \
-    va_end(args);
-
-
 void format_info(char* buf, unsigned int buf_size, const char* fmt_str, ...);
 void format_error(char* buf, unsigned int buf_size, const char* fmt_str, ...);
 void format_warning(char* buf, unsigned int buf_size, const char* fmt_str, ...);

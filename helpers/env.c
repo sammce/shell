@@ -7,6 +7,9 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+/* Setup the necessary environment variables for use 
+ * throughout the program 
+ */
 void setup_env(char* argv0) {
     // Get the full path of the shell executable
     char* shell = realpath(argv0, NULL);
@@ -21,8 +24,4 @@ void setup_env(char* argv0) {
     char manual_path[MAX_ENVIRON_SIZE];
     snprintf(manual_path, MAX_ENVIRON_SIZE, "%s/readme", base_dir);
     setenv(ENV_MANUAL, realpath(manual_path, NULL), 1);
-}
-
-void parent_env(char* buf, unsigned int buf_size) {
-    snprintf(buf, buf_size, "parent=%s", getenv(ENV_SHELL));
 }

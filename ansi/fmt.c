@@ -2,6 +2,16 @@
 #include <stdio.h>
 #include "fmt.h"
 
+/* Macro to avoid overly repetitive variadic args handling */
+#define VAR_FMT(formatted, fmt_str, args) \
+    va_start(args, fmt_str); \
+    vasprintf(&formatted, fmt_str, args); \
+    va_end(args);
+
+/* The format_* functions below all format a string (like printf)
+ * but with additional ansi codes, which makes the text different colours.
+ * For instance, format_error makes the text red when printed. */
+
 void format_info(char* buf, unsigned int buf_size, const char* fmt_str, ...) {
     va_list args;
     char* formatted;

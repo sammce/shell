@@ -1,5 +1,5 @@
 /*
-This file contains code from Ian G. Graham, December 2003.
+This file contains code derived from that of Ian G. Graham, December 2003.
 
 School of Information Technology
 Griffith University, Gold Coast
@@ -43,13 +43,13 @@ int main(int argc, char* argv[]) {
         /* Read until a newline character */
         if (fgets(line, MAX_LINE_SIZE, stdin)) {
             /* Parse the line into an array of arguments */
-            parse_line(line, args);
+            int arg_count = parse_line(line, args);
 
             /* Check the arguments and setup redirection if necessary */
             handle_output_redirection(args);
             handle_input_redirection(args);
 
-            execute_cmd(args);
+            execute_cmd(args, arg_count);
 
             /* Reset redirections so the shell can be used as normal... */
             restore_stdout();

@@ -7,6 +7,5 @@
 #define MAX_PATH_SIZE 1024
 
 void setup_env(char* argv0);
-void parent_env(char* buf, unsigned int buf_size);
 
 #endif
