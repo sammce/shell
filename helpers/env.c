@@ -24,15 +24,15 @@ const size_t MANUAL_PATH_SIZE = MAX_ENVIRON_SIZE + sizeof(MANUAL_FILE) + 1;
 void setup_env(char* argv0) {
     // Setup buffers for the shell path and manual path
     char shell_path[MAX_ENVIRON_SIZE];
-	char manual_path[MANUAL_PATH_SIZE];
+    char manual_path[MANUAL_PATH_SIZE];
     char manual_resolved[MANUAL_PATH_SIZE];
 
     // Get the full path of the shell executable
-	// argv[0] will be the relative path to the myshell binary
+    // argv[0] will be the relative path to the myshell binary
     realpath(argv0, shell_path);
     setenv(ENV_SHELL, shell_path, 1);
 
-	shell_path[strlen(shell_path) - EXECUTABLE_SIZE] = 0;
+    shell_path[strlen(shell_path) - EXECUTABLE_SIZE] = 0;
 
     // Get the full path to the manual/help file
     snprintf(manual_path, MANUAL_PATH_SIZE, "%s%s", shell_path, MANUAL_FILE);
