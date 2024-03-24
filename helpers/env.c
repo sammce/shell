@@ -10,7 +10,6 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -18,12 +17,19 @@
  * throughout the program 
  */
 void setup_env(char* argv0) {
+    // Setup buffers for the shell path and manual path
+    char shell_path[MAX_ENVIRON_SIZE];
+
+    char manual_path[MAX_ENVIRON_SIZE];
+    char manual_resolved[MAX_ENVIRON_SIZE];
+
     // Get the full path of the shell executable
-    char* shell = realpath(argv0, NULL);
-    setenv(ENV_SHELL, shell, 1);
+    realpath(argv0, shell_path);
+    setenv(ENV_SHELL, shell_path, 1);
 
     // Get the full path to the manual/help file
-    char manual_path[MAX_ENVIRON_SIZE];
-    snprintf(manual_path, MAX_ENVIRON_SIZE, "%s/../%s", shell, MANUAL_FILE);
-    setenv(ENV_MANUAL, realpath(manual_path, NULL), 1);
+    // the /../ may cause truncation, so the +10 is to account for that
+    snprintf(manual_path, MAX_ENVIRON_SIZE + 10, "%s/../%s", shell_path, MANUAL_FILE);
+    realpath(manual_path, manual_resolved);
+    setenv(ENV_MANUAL, manual_resolved, 1);
 }
