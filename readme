@@ -1,6 +1,5 @@
 Starting the shell:
-    A shell is a type of computer program called a command-line interpreter that lets Linux and Unix users control their operating systems with 
-    command-line interfaces. Shells allow users to communicate efficiently and directly with their operating systems [1].
+    In Unix, the shell is a program that interprets commands and acts as an intermediary between the user and the inner workings of the operating system [1].
 
     Invoke the shell by compiling and running the executable (make && ./myshell). This will show a prompt on the screen where commands (listed below) can be entered.
 
@@ -18,16 +17,18 @@ Commands:
     and its output will be printed.
 
 Environment:
-    Environment variables, often referred to as ENVs, are dynamic values that wield significant influence over the behavior of programs and processes in the Linux operating system.
-    These variables serve as a means to convey essential information to software and shape how they interact with the environment. Every Linux process is associated with a set
-    of environment variables, which guide its behavior and interactions with other processes [2].
+    Environment variables are a way of passing information from the shell to programs when you run them. Programs look "in the environment" for particular variables
+    and if they are found will use the values stored. Some are set by the system, others by you, yet others by the shell, or any program that loads another program [2].
 
     This shell makes use of environment variables, namely 'shell' which holds the full path to the shell executable, and 'parent' which is set 
     only on child processes run by the shell. This concept is further explained in Processes below. To list the environment variables, run the 'environ' command.
 
 Redirection:
-    Input/output (I/O) redirection allows the Linux user to control and manipulate the input and output streams of commands and programs [3]. I/O redirection involves changing where input is read from,
-    and output printed to, from the usual I/O streams to specific files. For instance, if I have a program 'printlines' which simply reads and prints everything from stdin,
+    In typical Unix installations, commands are entered at the keyboard and output resulting from these commands is displayed on the computer screen. 
+    Thus, input (by default) comes from the terminal and the resulting output (stream) is displayed on (or directed to) the monitor. Commands typically get their input
+    from a source referred to as standard input (stdin) and typically display their output to a destination referred to as standard output (stdout) [3].
+    Input/Output (I/O) redirection involves changing where input is read from, and output printed to, from the usual I/O streams to specific files.
+    For instance, if I have a program 'printlines' which simply reads and prints everything from stdin,
     I can redirect its I/O as follows:
 
         @> printlines < input.txt > output.txt
@@ -43,7 +44,8 @@ Redirection:
         output is written to end of the file, leaving its existing content intact.
 
 Processes:
-    A Process in Linux is a running instance of a program [4]. For instance if I run 'sleep 30' 10 times via a script, which just idles for 30 seconds and then exits, 10 times,
+    Under UNIX, a process encompasses all the information that the operating system must maintain to track the context of a single
+    execution of a single program [4]. For instance if I run 'sleep 30' 10 times via a script, which just idles for 30 seconds and then exits, 10 times,
     a new process is created for each instance. This allows the operating system to manage the execution of processes on the CPU efficiently, and it also allows
     various executing programs to communicate with each other while running.
 
@@ -58,11 +60,11 @@ Processes:
     a 'parent' environment variable, which holds the value of the full path of the shell executable which created it.
 
 References:
-    [1] "What is Shell?" DataCamp. https://www.datacamp.com/blog/what-is-shell [accessed 24th March 2024].
-    [2] "Environment Variables in Linux/Unix" GeeksForGeeks. https://www.geeksforgeeks.org/environment-variables-in-linux-unix [accessed 24th March 2024]
-    [3] Liosa. F, "Basic Guide to Input Output (I/O) Redirection in Linux" Opera VPS. https://operavps.com/docs/input-output-redirection-in-linux/ [accessed 24th March 2024]
-    [4] B. Zachariah, "What is a process in Linux" LinuxOPsys. https://linuxopsys.com/topics/what-is-a-process-in-linux [accessed 24th March 2024]
-
+    [1] "About the shell in Unix" Indiana University. https://kb.iu.edu/d/agvf [accessed 24th March 2024].
+    [2] D. Hansen, "Chapter 8: Environment variables" Office of Research Computing, Brigham Young University. https://rc.byu.edu/documentation/unix-tutorial/unix9.php [accessed 24th March 2024]
+    [3] M. A. Thomas "I/O Redirection and Pipes" University of Cincinnati. https://homepages.uc.edu/~thomam/Intro_Unix_Text/IO_Redir_Pipes.html [accessed 24th March 2024]
+    [4] Silberschatz, Galvin and Gagne, "Process Management, Chapter 21: The Linux System" Operating System Concepts with Java – 8th Edition.
+        https://codex.cs.yale.edu/avi/os-book/OS8/os8j/slide-dir/PDF-dir/ch21.pdf [accessed 24th March 2024]
 
 Name: Sam McElligott
 Student ID: 22493902

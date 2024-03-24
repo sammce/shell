@@ -29,7 +29,7 @@ void setup_env(char* argv0) {
 
     // Get the full path to the manual/help file
     // the /../ may cause truncation, so the +10 is to account for that
-    snprintf(manual_path, MAX_ENVIRON_SIZE + 10, "%s/../%s", shell_path, MANUAL_FILE);
+    snprintf(manual_path, MAX_ENVIRON_SIZE, "%s/../%s", shell_path, MANUAL_FILE);
     realpath(manual_path, manual_resolved);
     setenv(ENV_MANUAL, manual_resolved, 1);
 }
