@@ -35,7 +35,7 @@ int main(int argc, char* argv[]) {
 
     /* Setup buffers for reading the input */
     char line[MAX_LINE_SIZE];
-    char* args[MAX_ARGS];
+    char* args[MAX_LINE_SIZE];
 
     /* Check if the invocation is in batch mode */
     int is_batch_mode = setup_batch(argv);

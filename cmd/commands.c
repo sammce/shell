@@ -24,34 +24,34 @@ extern char** environ;
  * corresponding command. 
  */
 void execute_cmd(char* args[], int arg_count) {
-    if (args[0]) {
-        if (strcmp(args[0], CMD_QUIT) == 0)
-            cmd_quit();
+    if (args[0] == NULL) return;
 
-        else if (strcmp(args[0], CMD_DIR) == 0)
-            cmd_dir(args[1]);
+    if (strcmp(args[0], CMD_QUIT) == 0)
+        cmd_quit();
 
-        else if (strcmp(args[0], CMD_CLR) == 0)
-            cmd_clr();
+    else if (strcmp(args[0], CMD_DIR) == 0)
+        cmd_dir(args[1]);
 
-        else if (strcmp(args[0], CMD_ENVIRON) == 0)
-            cmd_environ();
+    else if (strcmp(args[0], CMD_CLR) == 0)
+        cmd_clr();
 
-        else if (strcmp(args[0], CMD_CD) == 0)
-            cmd_cd(args[1]);
+    else if (strcmp(args[0], CMD_ENVIRON) == 0)
+        cmd_environ();
 
-        else if (strcmp(args[0], CMD_ECHO) == 0)
-            cmd_echo(args + 1);
+    else if (strcmp(args[0], CMD_CD) == 0)
+        cmd_cd(args[1]);
 
-        else if (strcmp(args[0], CMD_HELP) == 0)
-            cmd_help();
+    else if (strcmp(args[0], CMD_ECHO) == 0)
+        cmd_echo(args + 1);
 
-        else if (strcmp(args[0], CMD_PAUSE) == 0)
-            cmd_pause();
+    else if (strcmp(args[0], CMD_HELP) == 0)
+        cmd_help();
 
-        else
-            cmd_external(args, arg_count);
-    }
+    else if (strcmp(args[0], CMD_PAUSE) == 0)
+        cmd_pause();
+
+    else
+        cmd_external(args, arg_count);
 }
 
 /* Change the current directory to the given directory, or
@@ -137,14 +137,17 @@ void cmd_environ() {
     int i = 0;
     while (environ[i] != NULL) {
         char env_copy[MAX_ENVIRON_SIZE];
+        /* Copy environment variable so as not to overwrite the 'environ' variable */
         strncpy(env_copy, environ[i], MAX_ENVIRON_SIZE);
 
+        /* Split the environment variable on = to get its name & value */
         char* name = strtok(env_copy, "=");
         char* value = strtok(NULL, "=");
 
         char name_buf[MAX_ENVIRON_SIZE];
         char value_buf[MAX_ENVIRON_SIZE];
 
+        /* Change the colours of the name and value */
         format_info(name_buf, MAX_ENVIRON_SIZE, "%s", name);
         format_success(value_buf, MAX_ENVIRON_SIZE, "%s", value);
 
