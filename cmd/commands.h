@@ -19,7 +19,7 @@
 
 #define MAX_ENVIRON_SIZE 1024
 
-// 254 bytes + null character = 255
+/* 254 bytes + null character = 255 */
 #define MAX_DIR_LEN 254
 
 void execute_cmd(char* args[], int arg_count);
