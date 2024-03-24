@@ -6,7 +6,7 @@
 CC := gcc
 CFLAGS := -Wall
 
-.PHONY: build clean run
+.PHONY: myshell build run clean
 
 # Source files (including subdirectories)
 SOURCES := $(wildcard ./*.c) $(wildcard ./**/*.c)

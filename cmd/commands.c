@@ -134,7 +134,10 @@ void exec_dir_cmd(char* args[]) {
 void cmd_environ() {
     int i = 0;
     while (environ[i] != NULL) {
-        char* name = strtok(environ[i], "=");
+        char env_copy[MAX_ENVIRON_SIZE];
+        strncpy(env_copy, environ[i], MAX_ENVIRON_SIZE);
+
+        char* name = strtok(env_copy, "=");
         char* value = strtok(NULL, "=");
 
         char name_buf[MAX_ENVIRON_SIZE];

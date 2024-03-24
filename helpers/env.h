@@ -11,7 +11,7 @@
 #define ENV_SHELL "shell"
 #define ENV_BASE_DIR "base_dir"
 #define ENV_MANUAL "manual"
-#define MANUAL_FILE "readme.md"
+#define MANUAL_FILE "readme"
 #define MAX_PATH_SIZE 1024
 
 void setup_env(char* argv0);
