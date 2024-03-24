@@ -1,12 +1,19 @@
 /*
-This file contains code derived from that of Ian G. Graham, December 2003.
+* Name: Sam McElligott
+* Student ID: 22493902
+*
+* I hereby declare that this is my own work, unless otherwise stated, in full accordance with DCU academic integrity policy.
+*/
 
-School of Information Technology
-Griffith University, Gold Coast
-ian.graham@griffith.edu.au
-copyright (c) Ian G Graham, 2003. All rights reserved.
-This code can be used for teaching purposes, but no warranty,
-explicit or implicit, is provided.
+/*
+* This file contains code derived from that of Ian G. Graham, December 2003.
+* 
+* School of Information Technology
+* Griffith University, Gold Coast
+* ian.graham@griffith.edu.au
+* copyright (c) Ian G Graham, 2003. All rights reserved.
+* This code can be used for teaching purposes, but no warranty,
+* explicit or implicit, is provided.
 */
 
 #include <stdio.h>
