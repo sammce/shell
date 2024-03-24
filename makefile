@@ -21,6 +21,5 @@ build: $(SOURCES)
 run:
 	make && ./myshell
 
-# Clean rule
 clean:
 	rm -rf myshell
