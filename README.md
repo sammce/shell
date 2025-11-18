@@ -8,15 +8,15 @@ commands (listed below) can be entered.
 
 # Commands
 
-- cd [directory]: Change the current working directory (CWD) to 'directory'. All commands will be executed relative to the CWD.
+- `cd [directory]`: Change the current working directory (CWD) to 'directory'. All commands will be executed relative to the CWD.
   If no directory is given, the CWD is printed.
-- clr: Clear the previously printed content from the screen, showing only the shell prompt.
-- dir [directory]: List the files/directories in 'directory', or the content of the CWD if no directory is given.
-- environ: Print the current environment variables, line by line in a NAME=VALUE format.
-- echo [...args]: Print each of the 'args', separated by a space.
-- help: Display this message.
-- pause: Pauses operation of the shell until 'Enter' is pressed.
-- quit: Quits the shell.
+- `clr`: Clear the previously printed content from the screen, showing only the shell prompt.
+- `dir [directory]`: List the files/directories in 'directory', or the content of the CWD if no directory is given.
+- `environ`: Print the current environment variables, line by line in a NAME=VALUE format.
+- `echo [...args]`: Print each of the 'args', separated by a space.
+- `help`: Display this message.
+- `pause`: Pauses operation of the shell until 'Enter' is pressed.
+- `quit`: Quits the shell.
 
 All other commands (aka external commands) will be run as child processes. For example, entering 'ls' will
 run your system's ls command as a child process (explained in Processes), and its output will be printed.
@@ -42,7 +42,9 @@ Input/Output (I/O) redirection involves changing where input is read from, and o
 streams to specific files. For instance, if I have a program 'printlines' which simply reads and prints everything from stdin,
 I can redirect its I/O as follows:
 
-`@> printlines < input.txt > output.txt`
+```
+@> printlines < input.txt > output.txt
+```
 
 where input.txt and output.txt are files in the CWD. The shell will make it so printlines reads its input from 'input.txt',
 and prints its output to the output.txt file.
